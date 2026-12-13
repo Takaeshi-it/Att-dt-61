@@ -33,8 +33,7 @@ DAYS_MAP = {
     "вторник": 1,
     "среда": 2,
     "четверг": 3,
-    "пятница": 4,
-    "суббота": 5
+    "пятница": 4
 }
 
 def get_latest_pdf_url():
@@ -55,7 +54,7 @@ def parse_dt61(pdf_path):
             text = page.extract_text() or ""
             week_match = re.search(r"Неделя\s*№\s*\d+\s*\([^)]+\)", text)
             if week_match:
-                result["week"] = week_match.group(0)
+                result["week"] = week_match.group(0).replace("\n", " ")
 
             day_idx = None
             for d_name, idx in DAYS_MAP.items():
@@ -63,29 +62,44 @@ def parse_dt61(pdf_path):
                     day_idx = idx
                     break
 
-            tables = page.extract_tables()
+            words = page.extract_words()
+            target_word = None
+            for w in words:
+                if "ДТ-61" in w["text"].replace(" ", ""):
+                    target_word = w
+                    break
+
+            if not target_word or day_idx is None:
+                continue
+
+            # Вырезаем строго область блока ДТ-61 по координатам на листе
+            x_center = (target_word["x0"] + target_word["x1"]) / 2
+            crop_box = (
+                max(0, x_center - 110),
+                max(0, target_word["top"] - 5),
+                min(page.width, x_center + 110),
+                min(page.height, target_word["bottom"] + 165)
+            )
+            cropped = page.crop(crop_box)
+            tables = cropped.extract_tables()
+
+            pairs = []
             for table in tables:
-                for r_idx, row in enumerate(table):
-                    for c_idx, cell in enumerate(row):
-                        if cell and "ДТ-61" in cell.replace(" ", ""):
-                            pairs = []
-                            for next_r in range(r_idx + 2, min(r_idx + 8, len(table))):
-                                r_data = table[next_r]
-                                if c_idx < len(r_data) and r_data[c_idx]:
-                                    num_str = str(r_data[c_idx]).strip()
-                                    if num_str.isdigit():
-                                        subj = str(r_data[c_idx + 1] or "").strip() if c_idx + 1 < len(r_data) else ""
-                                        info = str(r_data[c_idx + 2] or "").strip() if c_idx + 2 < len(r_data) else ""
-                                        subj = re.sub(r"\s+", " ", subj)
-                                        info = re.sub(r"\s+", " ", info)
-                                        if subj:
-                                            pairs.append({
-                                                "num": int(num_str),
-                                                "subject": SUBJECT_MAP.get(subj, subj),
-                                                "teacher": info
-                                            })
-                            if pairs and day_idx is not None:
-                                result["days"][str(day_idx)] = pairs
+                for row in table:
+                    clean_row = [re.sub(r"\s+", " ", str(c or "")).strip() for c in row]
+                    if clean_row and clean_row[0].isdigit():
+                        num = int(clean_row[0])
+                        subj = clean_row[1] if len(clean_row) > 1 else ""
+                        info = clean_row[2] if len(clean_row) > 2 else ""
+                        if subj:
+                            pairs.append({
+                                "num": num,
+                                "subject": SUBJECT_MAP.get(subj, subj),
+                                "teacher": info
+                            })
+            if pairs:
+                result["days"][str(day_idx)] = pairs
+                break
     return result
 
 def main():
@@ -112,8 +126,8 @@ def main():
         data["days"].update(new_data["days"])
         with open("schedule.json", "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-        print("Расписание успешно обновлено")
+        print("Расписание ДТ-61 успешно обновлено")
 
 if __name__ == "__main__":
     main()
-                              
+    
