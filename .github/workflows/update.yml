@@ -1,0 +1,37 @@
+name: Auto Update ATT Schedule
+
+on:
+  schedule:
+    - cron: '30 15 * * 1-5'
+    - cron: '0 17 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 pdfplumber
+
+      - name: Run parser
+        run: python parser.py
+
+      - name: Commit updated schedule
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add schedule.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update DT-61 schedule"
+          git push
+          
