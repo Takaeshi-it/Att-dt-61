@@ -1,5 +1,5 @@
 {
-  "updated": "15.12.2026 18:17",
+  "updated": "16.12.2026 16:01",
   "week": "Неделя № 16 (ЗНАМЕНАТЕЛЬ)",
   "days": {
     "0": [
@@ -47,6 +47,32 @@
         "num": 4,
         "subject": "Классный час",
         "teacher": "Попелугина С.В., каб ДТ1",
+        "is_lab": false
+      }
+    ],
+    "3": [
+      {
+        "num": 43,
+        "subject": "Дг-61",
+        "teacher": "Литератур",
+        "is_lab": false
+      },
+      {
+        "num": 21,
+        "subject": "Да-63",
+        "teacher": "Математик",
+        "is_lab": false
+      },
+      {
+        "num": 405,
+        "subject": "Дт-51",
+        "teacher": "ИнженГраф",
+        "is_lab": false
+      },
+      {
+        "num": 407,
+        "subject": "Дт-51",
+        "teacher": "ИнженГраф",
         "is_lab": false
       }
     ]
