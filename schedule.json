@@ -1,5 +1,5 @@
 {
-  "updated": "18.12.2026 17:33",
+  "updated": "22.12.2026 16:12",
   "week": "Неделя № 17 (ЧИСЛИТЕЛЬ)",
   "days": {
     "0": [
@@ -38,13 +38,37 @@
       {
         "num": 3,
         "subject": "Биология",
-        "teacher": "Гудкова Н.Н., каб 427",
+        "teacher": "Гудкова Н.Н., каб 313",
         "is_lab": false
       },
       {
         "num": 4,
         "subject": "Классный час",
         "teacher": "Попелугина С.В., каб ДТ1",
+        "is_lab": false
+      },
+      {
+        "num": 2,
+        "subject": "Ли",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 3,
+        "subject": "Ма",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 4,
+        "subject": "Вв",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 5,
+        "subject": "Кл",
+        "teacher": "",
         "is_lab": false
       }
     ],
