@@ -1,6 +1,6 @@
 {
-  "updated": "23.12.2026 17:43",
-  "week": "Неделя № 17 (ЧИСЛИТЕЛЬ)",
+  "updated": "25.12.2026 16:00",
+  "week": "Неделя № 18 (ЗНАМЕНАТЕЛЬ)",
   "days": {
     "0": [
       {
@@ -19,6 +19,36 @@
         "num": 3,
         "subject": "Русский язык",
         "teacher": "Сухова Я.С., каб 46",
+        "is_lab": false
+      },
+      {
+        "num": 4,
+        "subject": "Литература",
+        "teacher": "Сухова Я.С., каб 46",
+        "is_lab": false
+      },
+      {
+        "num": 1,
+        "subject": "Би",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 2,
+        "subject": "Фи",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 3,
+        "subject": "Ма",
+        "teacher": "",
+        "is_lab": false
+      },
+      {
+        "num": 4,
+        "subject": "Кл",
+        "teacher": "",
         "is_lab": false
       }
     ],
