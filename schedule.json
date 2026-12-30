@@ -1,54 +1,12 @@
 {
-  "updated": "29.12.2026 17:41",
-  "week": "Неделя № 18 (ЗНАМЕНАТЕЛЬ)",
+  "updated": "30.12.2026 16:12",
+  "week": "Неделя № 20 (ЗНАМЕНАТЕЛЬ)",
   "days": {
     "0": [
       {
-        "num": 1,
-        "subject": "Математика",
+        "num": 3,
+        "subject": "Консультация математик",
         "teacher": "Фалина И.В., каб 26",
-        "is_lab": false
-      },
-      {
-        "num": 2,
-        "subject": "Химия",
-        "teacher": "Дворкина А.С., каб 412",
-        "is_lab": false
-      },
-      {
-        "num": 3,
-        "subject": "Русский язык",
-        "teacher": "Сухова Я.С., каб 46",
-        "is_lab": false
-      },
-      {
-        "num": 4,
-        "subject": "Литература",
-        "teacher": "Сухова Я.С., каб 46",
-        "is_lab": false
-      },
-      {
-        "num": 1,
-        "subject": "Би",
-        "teacher": "",
-        "is_lab": false
-      },
-      {
-        "num": 2,
-        "subject": "Фи",
-        "teacher": "",
-        "is_lab": false
-      },
-      {
-        "num": 3,
-        "subject": "Ма",
-        "teacher": "",
-        "is_lab": false
-      },
-      {
-        "num": 4,
-        "subject": "Кл",
-        "teacher": "",
         "is_lab": false
       }
     ],
